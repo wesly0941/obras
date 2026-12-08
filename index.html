@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FMH | Seguimiento Ejecutivo y Operativo de Obras — Plan Venezuela Renace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            fmh: {
+              navy: '#0B1F3A',
+              navyLight: '#132D52',
+              blue: '#1D4ED8',
+              sky: '#38BDF8',
+              slateBg: '#F8FAFC',
+              slateBorder: '#E2E8F0',
+              green: '#10B981',
+              amber: '#F59E0B',
+              red: '#EF4444'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --blue: #1D4ED8;
+      --sky: #38BDF8;
+      --bg: #F8FAFC;
+      --border: #E2E8F0;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --red: #EF4444;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Tipografía fluida con clamp() */
+    .hero-title {
+      font-size: clamp(1.85rem, 3.8vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .section-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    /* Hero Parallax GPU Accelerated */
+    .parallax-layer {
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.08s linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .parallax-layer {
+        transform: none !important;
+        transition: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Animaciones suaves de entrada */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sombras ejecutivas sutiles */
+    .exec-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 3px rgba(11, 31, 58, 0.04), 0 6px 18px -6px rgba(11, 31, 58, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .exec-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px -6px rgba(11, 31, 58, 0.11);
+      border-color: #CBD5E1;
+    }
+
+    /* Scrollbar limpio */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+
+    /* Print styling para informes ejecutivos */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFF; }
+      .exec-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fmh-blue selection:text-white">
+
+  <!-- Toast / Notificación Flotante -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Barra de Navegación Institucional Fija -->
+  <header class="sticky top-0 z-40 bg-fmh-navy/95 backdrop-blur-md border-b border-white/10 text-white no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Identidad Institucional -->
+        <a href="#inicio" class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fmh-blue to-fmh-sky flex items-center justify-center shrink-0 shadow-md border border-white/20">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold tracking-tight text-sm sm:text-base text-white">FMH</span>
+              <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-fmh-sky/20 text-fmh-sky border border-fmh-sky/30">Plan Venezuela Renace</span>
+            </div>
+            <p class="text-[11px] text-slate-300 truncate">Fundación Misión Hábitat • Seguimiento Ejecutivo</p>
+          </div>
+        </a>
+
+        <!-- Enlaces Desktop -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
+          <a href="#tablero" class="hover:text-fmh-sky transition-colors">Frentes de Obra</a>
+          <a href="#matriz" class="hover:text-fmh-sky transition-colors">Matriz Técnica</a>
+          <a href="#acuerdos" class="hover:text-fmh-sky transition-colors">Minuta y Acuerdos</a>
+          <a href="#partidas" class="hover:text-fmh-sky transition-colors">Catálogo de Partidas</a>
+        </nav>
+
+        <!-- Acciones y Corte -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex flex-col items-end text-right mr-1">
+            <span class="text-[10px] uppercase tracking-wider text-fmh-sky font-semibold">Corte Oficial</span>
+            <span id="headerCutoffDate" class="text-xs font-semibold text-white">08 Dic 2026</span>
+          </div>
+          <button onclick="openModalObra()" class="inline-flex items-center gap-1.5 bg-fmh-blue hover:bg-blue-600 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Actualizar Avance</span>
+          </button>
+          <button id="mobileMenuBtn" aria-label="Menú" class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-fmh-navyLight border-t border-white/10 px-4 py-3 space-y-2 text-sm">
+      <a href="#tablero" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10">Frentes de Obra (6 Urbanismos)</a>
+      <a href="#matriz" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10">Matriz Técnica (25/50/20/5)</a>
+      <a href="#acuerdos" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10">Minuta y Acuerdos (07/12/2026)</a>
+      <a href="#partidas" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10">Catálogo de 73 Partidas (Acta Mare I)</a>
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-300 px-3">
+        <span>Corte de datos: 08/12/2026</span>
+        <span class="text-fmh-sky font-semibold">Autoridad Única / FMH</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO EJECUTIVO CON PARALLAX GPU -->
+  <section id="inicio" class="relative overflow-hidden bg-fmh-navy text-white pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-slate-800">
+    <!-- Capas Parallax Arquitectónicas SVG -->
+    <div id="parallaxGrid" class="parallax-layer absolute inset-0 pointer-events-none opacity-20">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="arch-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#38BDF8" stroke-width="0.6" />
+            <circle cx="0" cy="0" r="1.2" fill="#38BDF8" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#arch-grid)" />
+      </svg>
+    </div>
+
+    <div id="parallaxBuildings" class="parallax-layer absolute right-0 bottom-0 w-full lg:w-3/5 h-full pointer-events-none opacity-15">
+      <svg viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover object-right-bottom">
+        <!-- Silueta geométrica estructural de torres habitacionales FORSA -->
+        <rect x="440" y="90" width="95" height="410" stroke="#38BDF8" stroke-width="2" fill="#1D4ED8" fill-opacity="0.18"/>
+        <line x1="440" y1="150" x2="535" y2="150" stroke="#38BDF8" stroke-width="1.5"/>
+        <line x1="440" y1="210" x2="535" y2="210" stroke="#38BDF8" stroke-width="1.5"/>
+        <line x1="440" y1="270" x2="535" y2="270" stroke="#38BDF8" stroke-width="1.5"/>
+        <line x1="440" y1="330" x2="535" y2="330" stroke="#38BDF8" stroke-width="1.5"/>
+        <line x1="440" y1="390" x2="535" y2="390" stroke="#38BDF8" stroke-width="1.5"/>
+        <rect x="555" y="45" width="110" height="455" stroke="#38BDF8" stroke-width="2" fill="#38BDF8" fill-opacity="0.12"/>
+        <line x1="555" y1="115" x2="665" y2="115" stroke="#38BDF8" stroke-width="1.5"/>
+        <line x1="555" y1="185" x2="665" y2="185" stroke="#38BDF8" stroke-width="1.5"/>
+        <line x1="555" y1="255" x2="665" y2="255" stroke="#38BDF8" stroke-width="1.5"/>
+        <line x1="555" y1="325" x2="665" y2="325" stroke="#38BDF8" stroke-width="1.5"/>
+        <line x1="555" y1="395" x2="665" y2="395" stroke="#38BDF8" stroke-width="1.5"/>
+        <rect x="685" y="130" width="90" height="370" stroke="#38BDF8" stroke-width="2" fill="#1D4ED8" fill-opacity="0.22"/>
+        <path d="M350 500 L440 310 L555 240 L685 170 L800 90" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 6"/>
+      </svg>
+    </div>
+
+    <!-- Gradiente radial de profundidad -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-fmh-blue/25 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-fmh-sky mb-4">
+            <span class="w-2 h-2 rounded-full bg-fmh-green animate-pulse"></span>
+            <span>Sala Situacional de Infraestructura • Plan Venezuela Renace</span>
+          </div>
+          <h1 class="hero-title font-display font-extrabold text-white mb-4">
+            Seguimiento Ejecutivo y Operativo de Obras <span class="text-fmh-sky">FMH</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Monitoreo integral de restitución estructural, rehabilitación habitacional, servicios e infraestructura en los estados <strong class="text-white">La Guaira</strong> y <strong class="text-white">Portuguesa</strong>. Reporte consolidado para Presidencia (<span class="text-slate-100">G/D Audy Delgado</span>) y Vicepresidencia (<span class="text-slate-100">Lcda. Estrella Espinoza</span>).
+          </p>
+        </div>
+
+        <!-- Panel de Respaldo y Exportación Rápida -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+          <button onclick="exportarJSON()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition cursor-pointer">
+            <svg class="w-4 h-4 text-fmh-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Exportar JSON
+          </button>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition cursor-pointer">
+            <svg class="w-4 h-4 text-fmh-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Importar JSON
+            <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importarJSON(event)" />
+          </label>
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition cursor-pointer">
+            <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Imprimir Informe
+          </button>
+        </div>
+      </div>
+
+      <!-- KPIs Globales Dinámicos -->
+      <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Renderizado dinámico por JS -->
+      </div>
+
+      <!-- Barra de Ponderación Oficial FMH -->
+      <div class="mt-6 rounded-2xl bg-white/5 border border-white/10 px-4 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2 text-slate-200 font-semibold">
+          <svg class="w-4 h-4 text-fmh-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span>Fórmula Estándar de Ponderación Técnica FMH:</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-slate-300">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-fmh-navy border border-fmh-sky"></span> Estructura: <strong class="text-white">25%</strong></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-fmh-blue"></span> Arquitectura: <strong class="text-white">50%</strong></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-fmh-sky"></span> Instalaciones: <strong class="text-white">20%</strong></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span> Exteriores: <strong class="text-white">5%</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+
+    <!-- SECCIÓN 1: TABLERO DE CONTROL DE FRENTES DE OBRA -->
+    <section id="tablero" class="reveal space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-fmh-blue">Portafolio Activo • 6 Frentes</span>
+          <h2 class="section-title font-display font-extrabold text-fmh-navy mt-1">Tablero de Control por Urbanismo</h2>
+          <p class="text-sm text-slate-600 mt-1">Seleccione cualquier obra para inspeccionar el desglose técnico por especialidad, fuerza laboral o editar porcentajes en tiempo real.</p>
+        </div>
+
+        <!-- Semáforo Leyenda -->
+        <div class="flex flex-wrap items-center gap-3 text-xs font-medium bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 shadow-xs">
+          <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-fmh-green"></span> Culminado</span>
+          <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-fmh-amber"></span> En Ejecución / Alerta</span>
+          <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-fmh-red"></span> Nudo Crítico / Programación</span>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros y Buscador -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Filtro por Estado -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+            <button onclick="setFilterRegion('TODOS')" data-region="TODOS" class="region-btn px-3 py-1.5 rounded-lg bg-fmh-navy text-white transition cursor-pointer">Todos (6)</button>
+            <button onclick="setFilterRegion('La Guaira')" data-region="La Guaira" class="region-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-fmh-navy transition cursor-pointer">La Guaira (4)</button>
+            <button onclick="setFilterRegion('Portuguesa')" data-region="Portuguesa" class="region-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-fmh-navy transition cursor-pointer">Portuguesa (2)</button>
+          </div>
+
+          <!-- Filtro por Semáforo -->
+          <select id="statusFilter" onchange="renderObras()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-fmh-blue">
+            <option value="TODOS">Estatus: Todos los Semáforos</option>
+            <option value="culminado">🟢 Culminado / 100% Partidas Base</option>
+            <option value="ejecucion">🟡 En Ejecución / Cierre Final</option>
+            <option value="critico">🔴 Nudo Crítico Activo</option>
+            <option value="programacion">⚪ En Programación / Demolición</option>
+          </select>
+        </div>
+
+        <!-- Buscador -->
+        <div class="relative flex-1 md:max-w-xs">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input type="text" id="searchObraInput" oninput="renderObras()" placeholder="Buscar urbanismo, parroquia o responsable..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-fmh-blue" />
+        </div>
+      </div>
+
+      <!-- Grid de Tarjetas de Obras -->
+      <div id="obrasGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- Renderizado dinámico por JS -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: MATRIZ TÉCNICA DE ESPECIALIDADES (SVG COMPARATIVO) -->
+    <section id="matriz" class="reveal space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-fmh-blue">Ingeniería y Control de Calidad</span>
+          <h2 class="section-title font-display font-extrabold text-fmh-navy mt-1">Matriz Comparativa por Especialidad Técnica</h2>
+          <p class="text-sm text-slate-600 mt-1">Evaluación ponderada según estándar FMH: Estructura (25%), Arquitectura (50%), Instalaciones (20%) y Exteriores (5%).</p>
+        </div>
+        <button onclick="resetearDatosFabrica()" class="self-start md:self-auto text-xs font-semibold text-slate-500 hover:text-fmh-red underline cursor-pointer no-print">
+          Restaurar datos originales de corte (08/12/2026)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Gráfico SVG de Barras Apiladas Ponderadas -->
+        <div class="lg:col-span-2 exec-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h3 class="font-display font-bold text-base text-fmh-navy">Aporte Ponderado al Avance Global (%)</h3>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-[#0B1F3A] inline-block"></i> Est. (25%)</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-[#1D4ED8] inline-block"></i> Arq. (50%)</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-[#38BDF8] inline-block"></i> Inst. (20%)</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-[#10B981] inline-block"></i> Ext. (5%)</span>
+            </div>
+          </div>
+          <div id="svgMatrixContainer" class="w-full overflow-x-auto">
+            <!-- SVG generado dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Resumen Consolidado de Especialidades + Anillo SVG -->
+        <div class="exec-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-base text-fmh-navy mb-1">Promedio General en Obras Activas</h3>
+            <p class="text-xs text-slate-500 mb-5">Calculado sobre los 5 frentes en ejecución/cierre (excluye Mare II en programación de demolición).</p>
+            <div id="donutSummaryContainer" class="flex flex-col items-center justify-center my-2">
+              <!-- SVG Donut generado dinámicamente -->
+            </div>
+          </div>
+          <div id="specialtyAveragesList" class="space-y-2.5 mt-4 pt-4 border-t border-slate-100 text-xs">
+            <!-- Desglose promedio -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: SEGUIMIENTO DE ACUERDOS, NUDOS CRÍTICOS Y PLAN DE ACCIÓN (MINUTA 07/12/2026) -->
+    <section id="acuerdos" class="reveal space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-fmh-blue">Minuta Video-Operativa • 07 de Diciembre 2026</span>
+          <h2 class="section-title font-display font-extrabold text-fmh-navy mt-1">Plan de Acción, Acuerdos y Nudos Críticos</h2>
+          <p class="text-sm text-slate-600 mt-1">Compromisos asumidos por las gerencias operativas y técnicas. Haga clic en el estatus de cualquier compromiso para actualizar su estado.</p>
+        </div>
+        <button onclick="toggleNuevoAcuerdoForm()" class="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-fmh-navy hover:bg-fmh-navyLight text-white text-xs font-semibold shadow-xs transition cursor-pointer no-print">
+          <svg class="w-4 h-4 text-fmh-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Nuevo Compromiso de Reunión
+        </button>
+      </div>
+
+      <!-- Formulario Oculto para Nuevo Compromiso -->
+      <div id="nuevoAcuerdoBox" class="hidden exec-card rounded-2xl p-5 bg-slate-50/80 border-fmh-blue/30 no-print">
+        <h3 class="font-display font-bold text-sm text-fmh-navy mb-3">Registrar Nuevo Acuerdo / Acción Operativa</h3>
+        <form onsubmit="agregarAcuerdo(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Obra / Frente</label>
+            <select id="acuerdoObra" required class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium">
+              <option value="Algarín Paila II">Urb. Algarín Paila II</option>
+              <option value="Las Garzas">Urb. Las Garzas (Portuguesa)</option>
+              <option value="Las Espigas">Urb. Las Espigas (Portuguesa)</option>
+              <option value="Las Garzas / Las Espigas">Las Garzas / Las Espigas</option>
+              <option value="Villamar">Urb. Villamar</option>
+              <option value="Mare Abajo I">Urb. Mare Abajo I</option>
+              <option value="Mare II">Urb. Mare II</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Responsable</label>
+            <input type="text" id="acuerdoResponsable" required placeholder="Ej. Ing. Julio Rivero / Sr. Junior Picón" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Plazo / Meta</label>
+            <input type="text" id="acuerdoPlazo" required placeholder="Ej. Inmediato / 15-12-2026" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Estatus Inicial</label>
+            <select id="acuerdoEstatus" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En proceso">En proceso</option>
+              <option value="En espera">En espera</option>
+              <option value="Completado">Completado</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Descripción de la Acción o Compromiso</label>
+            <input type="text" id="acuerdoAccion" required placeholder="Detalle técnico u operativo del acuerdo..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+          </div>
+          <div class="flex items-end gap-2">
+            <button type="submit" class="w-full py-2 px-4 rounded-xl bg-fmh-blue hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">Guardar</button>
+            <button type="button" onclick="toggleNuevoAcuerdoForm()" class="py-2 px-3 rounded-xl border border-slate-300 bg-white text-slate-600 text-xs font-semibold hover:bg-slate-100 cursor-pointer">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filtros Rápidos de Acuerdos -->
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setFilterAcuerdo('TODOS')" data-acuerdo="TODOS" class="acuerdo-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-fmh-navy text-white cursor-pointer">Todos</button>
+          <button onclick="setFilterAcuerdo('Pendiente')" data-acuerdo="Pendiente" class="acuerdo-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Pendientes</button>
+          <button onclick="setFilterAcuerdo('En proceso')" data-acuerdo="En proceso" class="acuerdo-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">En Proceso</button>
+          <button onclick="setFilterAcuerdo('En espera')" data-acuerdo="En espera" class="acuerdo-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">En Espera</button>
+          <button onclick="setFilterAcuerdo('Completado')" data-acuerdo="Completado" class="acuerdo-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Completados</button>
+        </div>
+        <input type="text" id="searchAcuerdoInput" oninput="renderAcuerdos()" placeholder="Filtrar por responsable u obra..." class="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-fmh-blue" />
+      </div>
+
+      <!-- Tabla Responsiva de Acuerdos -->
+      <div class="exec-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4">Obra / Frente</th>
+                <th class="py-3.5 px-4">Acción / Compromiso Operativo</th>
+                <th class="py-3.5 px-4">Responsable</th>
+                <th class="py-3.5 px-4">Plazo</th>
+                <th class="py-3.5 px-4 text-right">Estatus (Clic para cambiar)</th>
+              </tr>
+            </thead>
+            <tbody id="acuerdosTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <!-- Filas generadas por JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Equipo Directivo y Técnico Asistente -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Estructura Directiva y Técnica en Seguimiento (Minuta 07/12/2026)</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+            <div><p class="font-bold text-fmh-navy">G/D Audy Delgado</p><p class="text-slate-500">Presidente • FMH</p></div>
+            <span class="px-2 py-0.5 rounded-md bg-fmh-navy text-white text-[10px] font-semibold">Presidencia</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+            <div><p class="font-bold text-fmh-navy">Lcda. Estrella Espinoza</p><p class="text-slate-500">Vicepresidente • FMH</p></div>
+            <span class="px-2 py-0.5 rounded-md bg-fmh-blue text-white text-[10px] font-semibold">Vicepresidencia</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+            <div><p class="font-bold text-fmh-navy">Ing. Julio Rivero</p><p class="text-slate-500">Gerente de Obras</p></div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[10px] font-semibold">Gerencia Obras</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+            <div><p class="font-bold text-fmh-navy">Zunilex Claro / Arq. Adonis</p><p class="text-slate-500">Gerencia y Equipo Técnico</p></div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[10px] font-semibold">Proy. Especiales</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+            <div><p class="font-bold text-fmh-navy">Ing. Yaritza Delgado</p><p class="text-slate-500">Equipo Técnico • Obras</p></div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[10px] font-semibold">Inspección</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+            <div><p class="font-bold text-fmh-navy">Sr. Junior Picón / Jefferson Picón</p><p class="text-slate-500">Ejecución y Logística Almacén</p></div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[10px] font-semibold">Campo / Logística</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CATÁLOGO TÉCNICO DE PARTIDAS EJECUTADAS (ACTA MARE I - 18/11/2026) -->
+    <section id="partidas" class="reveal space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg mb-1">
+            <span>Acta de Culminación • 18 de Noviembre 2026</span>
+          </div>
+          <h2 class="section-title font-display font-extrabold text-fmh-navy mt-1">Catálogo Técnico de Partidas Ejecutadas (Urb. Mare I)</h2>
+          <p class="text-sm text-slate-600 mt-1">Registro completo de las <strong class="text-fmh-navy">73 partidas técnicas</strong> (67 ordinarias + 6 obras extras) ejecutadas en la restitución estructural post-doblete sísmico del 24/06/2026 (Sistema FORSA).</p>
+        </div>
+        <div class="text-xs text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
+          Mostrando <strong id="partidasCount" class="text-fmh-navy">73</strong> de 73 partidas documentadas
+        </div>
+      </div>
+
+      <!-- Filtros de Partidas -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-1.5" id="partidasCategoryPills">
+          <!-- Botones de categoría generados por JS -->
+        </div>
+        <div class="relative md:w-72 shrink-0">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input type="text" id="searchPartidaInput" oninput="renderPartidas()" placeholder="Buscar partida, material o unidad (M2, KGF...)" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-fmh-blue" />
+        </div>
+      </div>
+
+      <!-- Listado de Partidas -->
+      <div id="partidasGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Tarjetas generadas por JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER INSTITUCIONAL -->
+  <footer class="bg-fmh-navy text-slate-300 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2.5 text-white font-display font-bold text-base">
+            <span class="w-3 h-3 rounded-sm bg-fmh-sky"></span>
+            <span>Fundación Misión Hábitat (FMH)</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1.5 max-w-xl">
+            Sistema Ejecutivo de Seguimiento de Obras • Plan Venezuela Renace. Datos sincronizados con el Acta de Culminación Urb. Mare I (18/11/2026), Minuta Video-Operativa (07/12/2026) y Corte Autoridad Única (08/12/2026).
+          </p>
+        </div>
+        <div class="text-xs text-slate-400 md:text-right">
+          <p class="text-slate-200 font-semibold">Presidencia: G/D Audy Delgado</p>
+          <p class="text-slate-200 font-semibold">Vicepresidencia: Lcda. Estrella Espinoza</p>
+          <p class="mt-1 text-[11px] text-fmh-sky">República Bolivariana de Venezuela • 2026</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALLE Y EDICIÓN DE OBRA -->
+  <div id="obraModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-[fadeIn_0.2s_ease-out]">
+      <!-- Cabecera Modal -->
+      <div class="bg-fmh-navy text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <span id="modalSubtitle" class="text-[11px] uppercase tracking-wider text-fmh-sky font-semibold">Ficha Técnica y Actualización</span>
+          <h3 id="modalTitle" class="font-display font-bold text-lg text-white">Actualizar Avance de Obra</h3>
+        </div>
+        <button onclick="closeModalObra()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo Modal -->
+      <form id="obraEditForm" onsubmit="guardarCambiosObra(event)" class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Selector de Obra a Editar -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Seleccionar Frente de Obra</label>
+            <select id="editObraSelect" onchange="cargarObraEnFormulario(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-fmh-navy focus:ring-2 focus:ring-fmh-blue">
+              <!-- Opciones dinámicas -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Estatus Semáforo Operativo</label>
+            <select id="editObraSemaforo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-fmh-blue">
+              <option value="culminado">🟢 Culminado / 100% Partidas Base</option>
+              <option value="ejecucion">🟡 En Ejecución / Cierre Final</option>
+              <option value="critico">🔴 Nudo Crítico Activo</option>
+              <option value="programacion">⚪ En Programación / Demolición</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Sliders de Especialidades con Cálculo Automático FMH -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-fmh-navy">Avance Físico por Especialidad (0% – 100%)</h4>
+              <p class="text-[11px] text-slate-500">El avance global se recalcula automáticamente bajo ponderación FMH (25/50/20/5).</p>
+            </div>
+            <div class="text-right bg-fmh-navy text-white px-3.5 py-1.5 rounded-xl">
+              <span class="text-[10px] uppercase text-fmh-sky block">Avance Global Calculado</span>
+              <span id="calcGlobalBadge" class="font-display font-extrabold text-lg">0,00%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Estructura 25% -->
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-fmh-navy">Estructura (Peso: 25%)</span>
+                <span id="valEstructura" class="text-fmh-blue">100%</span>
+              </div>
+              <input type="range" id="inputEstructura" min="0" max="100" step="0.01" oninput="recalcularPonderacionModal()" class="w-full accent-fmh-navy cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>Aporte ponderado:</span>
+                <strong id="pondEstructura" class="text-slate-700">25,00%</strong>
+              </div>
+            </div>
+
+            <!-- Arquitectura 50% -->
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-fmh-navy">Arquitectura (Peso: 50%)</span>
+                <span id="valArquitectura" class="text-fmh-blue">100%</span>
+              </div>
+              <input type="range" id="inputArquitectura" min="0" max="100" step="0.01" oninput="recalcularPonderacionModal()" class="w-full accent-fmh-blue cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>Aporte ponderado:</span>
+                <strong id="pondArquitectura" class="text-slate-700">50,00%</strong>
+              </div>
+            </div>
+
+            <!-- Instalaciones 20% -->
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-fmh-navy">Instalaciones (Peso: 20%)</span>
+                <span id="valInstalaciones" class="text-fmh-blue">100%</span>
+              </div>
+              <input type="range" id="inputInstalaciones" min="0" max="100" step="0.01" oninput="recalcularPonderacionModal()" class="w-full accent-sky-500 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>Aporte ponderado:</span>
+                <strong id="pondInstalaciones" class="text-slate-700">20,00%</strong>
+              </div>
+            </div>
+
+            <!-- Exteriores 5% -->
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-fmh-navy">Exteriores (Peso: 5%)</span>
+                <span id="valExteriores" class="text-fmh-blue">100%</span>
+              </div>
+              <input type="range" id="inputExteriores" min="0" max="100" step="0.01" oninput="recalcularPonderacionModal()" class="w-full accent-emerald-500 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>Aporte ponderado:</span>
+                <strong id="pondExteriores" class="text-slate-700">5,00%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Datos Operativos Editables -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Viviendas Culminadas</label>
+            <input type="number" id="editVivCulminadas" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Viviendas en Ejecución</label>
+            <input type="number" id="editVivEjecucion" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Fuerza Laboral (Trab.)</label>
+            <input type="number" id="editTrabajadores" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Etiqueta de Estatus</label>
+            <input type="text" id="editEstatusTexto" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+          </div>
+        </div>
+
+        <!-- Bitácora / Observaciones Técnicas -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Bitácora Técnica, Nudos Críticos y Observaciones</label>
+          <textarea id="editObservaciones" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs leading-relaxed focus:ring-2 focus:ring-fmh-blue"></textarea>
+        </div>
+
+        <!-- Ficha Detallada de Antecedentes (Solo lectura informativa) -->
+        <div id="editAntecedenteBox" class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-slate-700 leading-relaxed">
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closeModalObra()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+            Cerrar
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-fmh-blue hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+            Guardar Actualización en Tablero
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATOS OFICIALES PRECARGADOS (CORTE 08 DE DICIEMBRE DE 2026)
+    // =========================================================================
+    const STORAGE_KEY = 'fmh_seguimiento_obras_2026_v1';
+
+    const INITIAL_OBRAS = [
+      {
+        id: 'mare-abajo-1',
+        nombre: 'Urb. Mare Abajo I',
+        estado: 'La Guaira',
+        parroquia: 'Parroquia Carlos Soublette, Mun. Vargas',
+        semaforo: 'culminado',
+        estatusTexto: 'Culminada 100% (Acta Firmada)',
+        fechaInicio: '09/07/2026',
+        fechaFin: '14/10/2026 (Acta 18/11/2026)',
+        torres: 11,
+        tipoUnidad: 'Apartamentos (Sistema Tipo FORSA)',
+        totalViviendas: 264,
+        viviendasCulminadas: 264,
+        viviendasEjecucion: 0,
+        familiasDirectas: 264,
+        personasBeneficiadas: 1320,
+        personasIndirectas: 1200,
+        trabajadores: 148,
+        especialidades: {
+          estructura: 100,
+          arquitectura: 100,
+          instalaciones: 100,
+          exteriores: 100
+        },
+        avanceGlobal: 100.00,
+        responsable: 'Gerencia de Obras FMH / Autoridad Única',
+        observaciones: 'Obra culminada al 100% con Acta de Culminación firmada el 18/11/2026. Restitución estructural integral post-doblete sísmico del 24/06/2026 ejecutada con 67 partidas ordinarias y 6 obras extras.',
+        antecedenteTecnico: 'Edificaciones de concreto reforzado Sistema Tipo FORSA (losas, pantallas y muros portantes monolíticos). Atención a daños por fuerza cortante basal tras el sismo del 24/06/2026: inyección epóxica en fisuras <=1mm, demolición y restitución de muros/pantallas con concreto f\'c=250 kgf/cm² y acero Fy=4200 kgf/cm², escarificación, encamisado, cerámica 30x30 en áreas húmedas, sustitución de piezas sanitarias, impermeabilización con manto asfáltico + pintura aluminizada y texturizado en fachadas mediante rappel, guindolas y andamios.'
+      },
+      {
+        id: 'villamar',
+        nombre: 'Urb. Villamar',
+        estado: 'La Guaira',
+        parroquia: 'Parroquia Carlos Soublette, Mun. Vargas',
+        semaforo: 'ejecucion',
+        estatusTexto: 'En Cierre Final (98,52%)',
+        fechaInicio: '09/07/2026',
+        fechaFin: '13/12/2026',
+        torres: 3,
+        tipoUnidad: 'Apartamentos (Torres T, U, V)',
+        totalViviendas: 60,
+        viviendasCulminadas: 40,
+        viviendasEjecucion: 20,
+        familiasDirectas: 60,
+        personasBeneficiadas: 300,
+        personasIndirectas: 250,
+        trabajadores: 86,
+        especialidades: {
+          estructura: 100,
+          arquitectura: 98.83,
+          instalaciones: 98.00,
+          exteriores: 90.00
+        },
+        avanceGlobal: 98.52,
+        responsable: 'Gerencia de Obras FMH',
+        observaciones: 'Fase de remates finales y entrega por oleadas: 40 apartamentos culminados y 20 en fase final de acabados. Estructura al 100%, Arquitectura al 98,83% (49,42% pond.), Instalaciones al 98% (19,60% pond.) y Exteriores al 90% (4,50% pond.).',
+        antecedenteTecnico: 'Intervención integral en 3 torres (Torres T, U y V) con 60 soluciones habitacionales. Fecha estimada de cierre total el 13 de diciembre de 2026.'
+      },
+      {
+        id: 'algarin-paila-2',
+        nombre: 'Urb. Algarín Paila II',
+        estado: 'La Guaira',
+        parroquia: 'Parroquia Carlos Soublette, Mun. Vargas',
+        semaforo: 'critico',
+        estatusTexto: 'En Ejecución — Nudo Crítico T9 y T10',
+        fechaInicio: '30/08/2026',
+        fechaFin: '30/12/2026',
+        torres: 16,
+        tipoUnidad: 'Apartamentos',
+        totalViviendas: 384,
+        viviendasCulminadas: 0,
+        viviendasEjecucion: 384,
+        familiasDirectas: 384,
+        personasBeneficiadas: 1536,
+        personasIndirectas: 1100,
+        trabajadores: 399,
+        especialidades: {
+          estructura: 98.86,
+          arquitectura: 87.26,
+          instalaciones: 58.00,
+          exteriores: 42.00
+        },
+        avanceGlobal: 86.38,
+        responsable: 'Sr. Junior Picón / Ing. Julio Rivero / Proy. Especiales',
+        observaciones: 'Nudo crítico en Torres 9 y 10 impide cierre general. Torre 10 ejecutada por empresa privada (requiere abordaje directo). Sr. Junior Picón canaliza cuadrilla de 21 trabajadores para cierre de torres en meta de 21 días.',
+        antecedenteTecnico: 'Complejo de 16 torres y 384 apartamentos. Desglose reportado: Estructura 98,86% (24,85% pond.), Arquitectura 87,26% (42,80% pond.), Instalaciones 58,00% (15,60% pond.), Exteriores 42,00% (3,13% pond.).'
+      },
+      {
+        id: 'mare-2',
+        nombre: 'Urb. Mare II',
+        estado: 'La Guaira',
+        parroquia: 'Parroquia Carlos Soublette, Mun. Vargas',
+        semaforo: 'programacion',
+        estatusTexto: 'En Programación para Demolición',
+        fechaInicio: 'Por iniciar',
+        fechaFin: 'En programación',
+        torres: 19,
+        tipoUnidad: 'Apartamentos a Intervenir',
+        totalViviendas: 380,
+        viviendasCulminadas: 0,
+        viviendasEjecucion: 0,
+        familiasDirectas: 380,
+        personasBeneficiadas: 1520,
+        personasIndirectas: 1000,
+        trabajadores: 0,
+        especialidades: {
+          estructura: 0,
+          arquitectura: 0,
+          instalaciones: 0,
+          exteriores: 0
+        },
+        avanceGlobal: 0.00,
+        responsable: 'Gerencia de Obras / Proyectos Especiales',
+        observaciones: 'Frente en etapa de planificación técnica y programación de demolición controlada para 19 edificios (380 apartamentos). Sin ejecución física iniciada al corte.',
+        antecedenteTecnico: 'Proyecto de sustitución y reconstrucción habitacional para 380 familias en el sector Mare Abajo, Parroquia Carlos Soublette.'
+      },
+      {
+        id: 'las-garzas',
+        nombre: 'Urb. Las Garzas',
+        estado: 'Portuguesa',
+        parroquia: 'Estado Portuguesa',
+        semaforo: 'culminado',
+        estatusTexto: '100% Partidas Base / Cierre Detalles',
+        fechaInicio: '2026',
+        fechaFin: '08/12/2026 (Cierre sanitarios)',
+        torres: 0,
+        tipoUnidad: 'Viviendas Unifamiliares (Casitas)',
+        totalViviendas: 52,
+        viviendasCulminadas: 44,
+        viviendasEjecucion: 8,
+        familiasDirectas: 52,
+        personasBeneficiadas: 260,
+        personasIndirectas: 200,
+        trabajadores: 45,
+        especialidades: {
+          estructura: 100,
+          arquitectura: 100,
+          instalaciones: 96.00,
+          exteriores: 92.00
+        },
+        avanceGlobal: 98.80,
+        responsable: 'Ing. Yaritza Delgado / Sr. Junior Picón / Jefferson Picón',
+        observaciones: 'Partidas restantes ejecutadas al 100%. Hoy 08/12/2026 culmina instalación de las 8 pocetas faltantes en baños (Ing. Yaritza Delgado). En espera de camión de grama y camión de canto rodado a crédito. Excedente de pintura azul y gris se traslada a Las Espigas.',
+        antecedenteTecnico: 'Rehabilitación integral de 52 viviendas unifamiliares (casitas) en el estado Portuguesa, incluyendo paisajismo con grama, canto rodado y equipamiento sanitario completo.'
+      },
+      {
+        id: 'las-espigas',
+        nombre: 'Urb. Las Espigas',
+        estado: 'Portuguesa',
+        parroquia: 'Estado Portuguesa',
+        semaforo: 'critico',
+        estatusTexto: 'En Ejecución — Electrificación y Pintura',
+        fechaInicio: '2026',
+        fechaFin: 'En desarrollo activo',
+        torres: 10,
+        tipoUnidad: 'Apartamentos (10 Torres)',
+        totalViviendas: 160,
+        viviendasCulminadas: 64,
+        viviendasEjecucion: 96,
+        familiasDirectas: 160,
+        personasBeneficiadas: 800,
+        personasIndirectas: 600,
+        trabajadores: 72,
+        especialidades: {
+          estructura: 100,
+          arquitectura: 78.00,
+          instalaciones: 65.00,
+          exteriores: 60.00
+        },
+        avanceGlobal: 80.00,
+        responsable: 'Gerencia de Obras / Logística / Empresa Delta',
+        observaciones: 'Cuadrillas activas en 7 de 10 torres (4 torres con electrificación culminada). Nudo crítico: faltan accesorios eléctricos para continuar cableado; se propuso inspección con empresa privada Delta y recepción de pintura azul/gris excedente de Las Garzas.',
+        antecedenteTecnico: 'Complejo de 10 torres (160 apartamentos). En fase intensiva de electrificación interna/externa y revestimiento de fachadas mediante reasignación de inventarios.'
+      }
+    ];
+
+    const INITIAL_ACUERDOS = [
+      {
+        id: 'ac-1',
+        obra: 'Algarín Paila II',
+        accion: 'Canalizar cuadrilla bajo su mando para completar el mínimo de 21 trabajadores requeridos para el cierre de las torres.',
+        responsable: 'Sr. Junior Picón',
+        plazo: 'Inmediato (Meta: 21 días)',
+        estatus: 'Pendiente'
+      },
+      {
+        id: 'ac-2',
+        obra: 'Algarín Paila II',
+        accion: 'Abordar y dar seguimiento directo a los nudos críticos de las Torres 9 y 10 (Torre 10 ejecutada por empresa privada).',
+        responsable: 'Gerencia de Obras / Proy. Especiales',
+        plazo: 'Inmediato',
+        estatus: 'Pendiente'
+      },
+      {
+        id: 'ac-3',
+        obra: 'Las Garzas',
+        accion: 'Completar la instalación de las 8 pocetas faltantes para cerrar los baños de las casitas.',
+        responsable: 'Ing. Yaritza Delgado / Obras',
+        plazo: '08/12/2026',
+        estatus: 'En proceso'
+      },
+      {
+        id: 'ac-4',
+        obra: 'Las Garzas',
+        accion: 'Hacer seguimiento a la recepción del camión de grama (paisajismo) y del camión de canto rodado suministrado a crédito.',
+        responsable: 'Sr. Junior Picón / Jefferson Picón',
+        plazo: 'Por definir',
+        estatus: 'En espera'
+      },
+      {
+        id: 'ac-5',
+        obra: 'Las Espigas',
+        accion: 'Gestionar dotación urgente de accesorios eléctricos necesarios en las 7 torres en intervención para continuar el cableado e inspección con empresa Delta.',
+        responsable: 'Gerencia de Obras / Logística',
+        plazo: 'Inmediato',
+        estatus: 'Pendiente'
+      },
+      {
+        id: 'ac-6',
+        obra: 'Las Garzas / Las Espigas',
+        accion: 'Verificar inventario y coordinar traslado de pintura azul y gris sobrante de Las Garzas hacia la obra Las Espigas.',
+        responsable: 'Jefferson Picón / Gerencia de Obras',
+        plazo: 'Por definir',
+        estatus: 'Pendiente'
+      }
+    ];
+
+    // Catálogo completo de las 73 partidas del Acta de Culminación Urb. Mare I
+    const PARTIDAS_MARE_I = [
+      // ESTRUCTURA Y DIAGNÓSTICO (4)
+      { num: 1, cat: 'Estructura', titulo: 'Evaluación preliminar en paredes con técnicas invasivas de escarificación o demolición parcial', desc: 'Inspección técnica y diagnóstico inicial con técnicas invasivas de escarificación o demolición parcial, incluyendo apertura, limpieza y preparación de fisuras o grietas.', unidad: 'M2' },
+      { num: 2, cat: 'Estructura', titulo: 'Inyección de aditivo epóxico de baja viscosidad para sellado estructural en fisuras <= 1 mm', desc: 'Suministro y aplicación a presión de resina epóxica de baja viscosidad para sellado estructural en fisuras o grietas superficiales de hasta 1 mm, garantizando restitución monolítica.', unidad: 'M' },
+      { num: 3, cat: 'Estructura', titulo: 'Restitución de tramo de muro o pantalla suprimido', desc: 'Reconstrucción de sección de muro o pantalla previamente suprimida utilizando materiales de resistencia equivalente y anclajes estructurales según requerimiento.', unidad: 'M2' },
+      { num: 4, cat: 'Estructura', titulo: 'Reparación de juntas con relleno especial mediante uso de grout (hasta 5 cm de ancho)', desc: 'Relleno de juntas estructurales con mortero expansivo especial (grout), incluye aplicación previa de puente de adherencia en juntas de hasta 5 cm de ancho.', unidad: 'M' },
+
+      // AGUAS BLANCAS (9)
+      { num: 5, cat: 'Aguas Blancas', titulo: 'Revisión de puntos del sistema existente de aguas blancas para detectar posibles fugas', desc: 'Verificación y pruebas en la red de tuberías del sistema existente de aguas blancas para la detección y ubicación de posibles fugas o filtraciones.', unidad: 'PTO' },
+      { num: 6, cat: 'Aguas Blancas', titulo: 'Reparación de puntos de aguas blancas (demolición parcial y sustitución de tubería)', desc: 'Intervención correctiva que incluye demolición parcial manual o con equipo liviano, corte y sustitución de la conexión o tubería afectada.', unidad: 'PTO' },
+      { num: 7, cat: 'Aguas Blancas', titulo: 'Sustitución de llave de paso 3/4"', desc: 'Desmontaje de llave de paso deteriorada e instalación de nueva pieza de 3/4" con pruebas de estanqueidad.', unidad: 'PZA' },
+      { num: 8, cat: 'Aguas Blancas', titulo: 'Colocación de grifería en lavamanos', desc: 'Montaje y ajuste de mezcladora o grifería para lavamanos, incluye conexión a puntos de alimentación y verificación de funcionamiento.', unidad: 'PZA' },
+      { num: 9, cat: 'Aguas Blancas', titulo: 'Colocación de grifería en lavaplatos', desc: 'Instalación y fijación de grifería en fregadero o lavaplatos, acoplando los suministros de agua y sellando juntas.', unidad: 'PZA' },
+      { num: 10, cat: 'Aguas Blancas', titulo: 'Colocación de llave de chorro 1/2"', desc: 'Instalación de llave de servicio tipo jardín de 1/2" en punto de suministro existente, con sellado roscado reglamentario.', unidad: 'PZA' },
+      { num: 11, cat: 'Aguas Blancas', titulo: 'Colocación de llave de arresto', desc: 'Fijación y conexión de válvula de aislamiento angular (llave de arresto) para muebles sanitarios.', unidad: 'PZA' },
+      { num: 12, cat: 'Aguas Blancas', titulo: 'Colocación de regadera para ducha, incluyendo mando', desc: 'Instalación completa de cabezal de ducha y su respectivo brazo o mando de control, con ajuste hermético.', unidad: 'PZA' },
+      { num: 13, cat: 'Aguas Blancas', titulo: 'Prueba de presión hidrostática', desc: 'Ejecución de ensayos de presión en tuberías de aguas blancas para comprobar la ausencia de fugas y la resistencia del sistema.', unidad: 'PTO' },
+
+      // AGUAS SERVIDAS (11)
+      { num: 14, cat: 'Aguas Servidas', titulo: 'Revisión de sistema existente de aguas servidas para detectar fugas o tubería colapsada', desc: 'Inspección de redes de drenaje y aguas negras existentes para detectar obstrucciones, fugas o tramos de tubería colapsados.', unidad: 'PTO' },
+      { num: 15, cat: 'Aguas Servidas', titulo: 'Reparación de puntos de aguas servidas (demolición parcial y sustitución)', desc: 'Subsanación de fallas en tuberías de desagüe, incluyendo demolición parcial, reemplazo del tramo o conexión averiada y restitución del entorno.', unidad: 'PTO' },
+      { num: 16, cat: 'Aguas Servidas', titulo: 'Remoción sin recuperación de WC deteriorado o dañado', desc: 'Desinstalación y retiro sin recuperación de taza de baño o WC dañado, asegurando el taponamiento temporal de la descarga.', unidad: 'PZA' },
+      { num: 17, cat: 'Aguas Servidas', titulo: 'Remoción sin recuperación de lavamanos deteriorados', desc: 'Desconexión y retiro de mueble lavamanos obsoleto o dañado, sin considerar la recuperación de piezas.', unidad: 'PZA' },
+      { num: 18, cat: 'Aguas Servidas', titulo: 'Colocación de WC asiento bajo, incluye herraje, canillas y sello', desc: 'Instalación completa de sanitario de estanque bajo, incluye fijación al piso, colocación de herrajes internos, canillas y sello de cera.', unidad: 'PZA' },
+      { num: 19, cat: 'Aguas Servidas', titulo: 'Colocación de lavamanos de pedestal, incluyendo bajante y sifón', desc: 'Montaje y nivelación de lavamanos con pedestal, incluyendo instalación de bajante, desagüe y sifón.', unidad: 'PZA' },
+      { num: 20, cat: 'Aguas Servidas', titulo: 'Colocación de lavaplatos, incluyendo descarga, bajante y extensión', desc: 'Fijación de fregadero a tope de mesón o mueble, acoplando el sistema de descarga, bajante y extensión flexible.', unidad: 'PZA' },
+      { num: 21, cat: 'Aguas Servidas', titulo: 'Sustitución de centropiso de bronce con su rejilla 2"', desc: 'Retiro de rejilla de desagüe dañada y colocación de sumidero de bronce de 2" con su respectiva rejilla roscada.', unidad: 'PZA' },
+      { num: 22, cat: 'Aguas Servidas', titulo: 'Sustitución de tapas de registro 2"', desc: 'Reemplazo de tapas de inspección o registro de 2" deterioradas en redes de tuberías.', unidad: 'PZA' },
+      { num: 23, cat: 'Aguas Servidas', titulo: 'Sustitución de centro piso de cúpula de hierro galvanizado 4"', desc: 'Cambio de sumidero de piso por modelo de cúpula en hierro galvanizado de 4" para recolección de aguas.', unidad: 'PTO' },
+      { num: 24, cat: 'Aguas Servidas', titulo: 'Pruebas de descarga de aguas servidas', desc: 'Verificación del correcto flujo y escurrimiento libre en las tuberías del sistema de aguas negras.', unidad: 'PTO' },
+
+      // DRENAJES PLUVIALES (3)
+      { num: 25, cat: 'Drenajes', titulo: 'Revisión de puntos en sistema existente de drenajes o bajantes de aguas de lluvia', desc: 'Inspección y sondeo de bajantes y puntos de recolección de aguas pluviales en busca de daños u obstrucciones.', unidad: 'PTO' },
+      { num: 26, cat: 'Drenajes', titulo: 'Reparación de puntos de drenaje o bajantes de aguas de lluvia', desc: 'Intervención en bajantes o redes pluviales mediante demolición parcial y sustitución de conexiones o tramos colapsados.', unidad: 'PTO' },
+      { num: 27, cat: 'Drenajes', titulo: 'Pruebas de descarga drenajes', desc: 'Comprobación hidráulica del desalojo eficiente de aguas pluviales por gravedad a través del sistema.', unidad: 'PTO' },
+
+      // ELECTRICIDAD (7)
+      { num: 28, cat: 'Electricidad', titulo: 'Revisión de puntos en sistema eléctrico existente para detección de fallas', desc: 'Diagnóstico integral de cableados, tableros y puntos eléctricos existentes para la localización de cortocircuitos o fallas.', unidad: 'PTO' },
+      { num: 29, cat: 'Electricidad', titulo: 'Instalación y sustitución de tomacorrientes doble', desc: 'Desmontaje de dispositivo averiado y colocación de toma corriente doble nuevo con placa de protección.', unidad: 'PZA' },
+      { num: 30, cat: 'Electricidad', titulo: 'Instalación y sustitución de interruptor doble', desc: 'Reemplazo de apagador doble deteriorado por uno nuevo, debidamente conectado y probado.', unidad: 'PZA' },
+      { num: 31, cat: 'Electricidad', titulo: 'Instalación y sustitución de interruptor simple', desc: 'Sustitución de interruptor unipolar para control de iluminación en áreas interiores o comunes.', unidad: 'PZA' },
+      { num: 32, cat: 'Electricidad', titulo: 'Instalación y sustitución de luminarias en apartamentos y áreas comunes', desc: 'Montaje, conexión eléctrica y fijación de lámparas o luminarias en apartamentos y espacios comunes.', unidad: 'PZA' },
+      { num: 33, cat: 'Electricidad', titulo: 'Instalación de fotocélula de 110V, incluye tubería, caja de paso y cableado', desc: 'Montaje de sensor crepuscular de 110V, incluye trazado y colocación de tubería, caja de paso y cableado de control.', unidad: 'SG' },
+      { num: 34, cat: 'Electricidad', titulo: 'Instalación de módulo de medición, incluye remoción, armado y ensamble interno', desc: 'Desmontaje de tablero medidor deteriorado, seguido del armado, ensamblaje interno y conexionado del nuevo equipo.', unidad: 'PZA' },
+
+      // ALBAÑILERÍA Y ACABADOS (18)
+      { num: 35, cat: 'Albañilería y Acabados', titulo: 'Demolición parcial de paredes y elementos de mampostería', desc: 'Derribo controlado de mampostería o elementos divisorios para adaptaciones del proyecto.', unidad: 'M2' },
+      { num: 36, cat: 'Albañilería y Acabados', titulo: 'Construcción de pared de bloques huecos de arcilla, e=10 cm', desc: 'Levantamiento de mampostería con bloques huecos de arcilla de 10 cm de espesor, asentados con mortero de cemento y arena.', unidad: 'M2' },
+      { num: 37, cat: 'Albañilería y Acabados', titulo: 'Construcción de pared de bloques de ventilación en módulos de escaleras', desc: 'Ejecución de muro ornamental con bloques de ventilación (celosías) en cubos o módulos de escalera.', unidad: 'M2' },
+      { num: 38, cat: 'Albañilería y Acabados', titulo: 'Construcción de friso esponjeado, incluye friso base', desc: 'Aplicación de revoque o mortero de acabado fino con técnica de esponjeado, incluye capa de friso base de nivelación.', unidad: 'M2' },
+      { num: 39, cat: 'Albañilería y Acabados', titulo: 'Encamisado de paredes en apartamentos y áreas comunes con mortero de yeso', desc: 'Aplicación de pasta o mortero de yeso sobre superficies de pared para lograr un acabado liso y uniforme en interiores.', unidad: 'M2' },
+      { num: 40, cat: 'Albañilería y Acabados', titulo: 'Encamisado de losas de techo para acabados', desc: 'Preparación y revestimiento de techos de concreto con compuesto nivelador para obtener superficies aptas para pintura.', unidad: 'M2' },
+      { num: 41, cat: 'Albañilería y Acabados', titulo: 'Demolición de frisos deteriorados o afectados en fachadas', desc: 'Escarificación y retiro mecánico o manual de revoques abombados o desprendidos en paredes exteriores.', unidad: 'M2' },
+      { num: 42, cat: 'Albañilería y Acabados', titulo: 'Resanado y recubrimiento de frisos en fachadas, incluye preparación de cornisa', desc: 'Recomposición de revoques en áreas exteriores deterioradas, incluye la preparación y perfilado de cornisas.', unidad: 'M2' },
+      { num: 43, cat: 'Albañilería y Acabados', titulo: 'Demolición de cerámica de pisos y paredes deterioradas o afectadas', desc: 'Desprendimiento y retiro de revestimientos cerámicos dañados en superficies horizontales o verticales.', unidad: 'M2' },
+      { num: 44, cat: 'Albañilería y Acabados', titulo: 'Revestimiento de áreas húmedas con cerámica nacional, formato 30x30', desc: 'Colocación de baldosas de cerámica nacional formato 30x30 cm en paredes o pisos de zonas húmedas, con pegamento y boquilla.', unidad: 'M2' },
+      { num: 45, cat: 'Albañilería y Acabados', titulo: 'Aplicación de texturizado en alturas para paredes externas (rappel, guindolas y andamios)', desc: 'Pintura y acabado texturizado en fachadas o paredes externas elevadas, ejecutado con personal especializado mediante rappel, guindolas y andamios.', unidad: 'M2' },
+      { num: 46, cat: 'Albañilería y Acabados', titulo: 'Aplicación de pintura de caucho en paredes internas con fondo antialcalino', desc: 'Suministro y aplicación de fondo antialcalino seguido de manos de pintura de caucho en paredes internas de apartamentos y áreas comunes.', unidad: 'M2' },
+      { num: 47, cat: 'Albañilería y Acabados', titulo: 'Aplicación de pintura de caucho en losas de techo internas con fondo antialcalino', desc: 'Pintura de caucho en losas interiores de apartamentos y áreas comunes, incluye imprimación previa.', unidad: 'M2' },
+      { num: 48, cat: 'Albañilería y Acabados', titulo: 'Aplicación de pintura de esmalte en marcos de puertas, incluye fondo anticorrosivo', desc: 'Lijado, aplicación de fondo anticorrosivo y esmalte sintético en marcos metálicos de puertas.', unidad: 'M' },
+      { num: 49, cat: 'Albañilería y Acabados', titulo: 'Aplicación de barniz en puertas de madera, incluye sellador', desc: 'Preparación de superficie, aplicación de sellador y capas de barniz protector en puertas de madera.', unidad: 'M2' },
+      { num: 65, cat: 'Albañilería y Acabados', titulo: 'Acarreo manual de materiales y/o escombros desde planta hasta pisos elevados', desc: 'Transporte interno a pulso o con carretillas de materiales de construcción y escombros desde planta baja hasta pisos elevados.', unidad: 'M3' },
+      { num: 66, cat: 'Albañilería y Acabados', titulo: 'Bote de escombros con distancias mayores a 10 km', desc: 'Carga en camión y traslado de escombros fuera de la obra hacia botaderos autorizados situados a más de 10 km de distancia.', unidad: 'M3' },
+      { num: 67, cat: 'Albañilería y Acabados', titulo: 'Limpieza de losa de piso con ácido', desc: 'Lavado químico desincrustante de pavimentos de concreto utilizando solución ácida diluida y posterior enjuague.', unidad: 'M2' },
+
+      // HERRERÍA Y CARPINTERÍA (10)
+      { num: 50, cat: 'Herrería y Carpintería', titulo: 'Sustitución de puerta principal, incluye desmontaje y colocación de marco metálico', desc: 'Desmontaje de hoja y marco existente e instalación de nueva puerta principal con su respectivo marco metálico anclado.', unidad: 'PZA' },
+      { num: 51, cat: 'Herrería y Carpintería', titulo: 'Recuperación y embellecimiento de puerta principal, incluye sustitución de marco', desc: 'Restauración integral de puerta de entrada, incluye sustitución de marco y acabados estéticos.', unidad: 'PZA' },
+      { num: 52, cat: 'Herrería y Carpintería', titulo: 'Sustitución de puertas internas dañadas o deterioradas', desc: 'Retiro de hojas de puertas interiores dañadas y colocación de unidades nuevas con herrajes operativos.', unidad: 'PZA' },
+      { num: 53, cat: 'Herrería y Carpintería', titulo: 'Colocación de cerradura para embutir, con llave y cilindro', desc: 'Instalación de cerradura de sobreponer o embutir con mecanismo de llave y cilindro de seguridad.', unidad: 'PZA' },
+      { num: 54, cat: 'Herrería y Carpintería', titulo: 'Colocación de cerradura de pomo, con llave y seguro', desc: 'Montaje de cerradura cilíndrica de pomo con sistema de llave y seguro interno en puertas de paso.', unidad: 'PZA' },
+      { num: 55, cat: 'Herrería y Carpintería', titulo: 'Colocación de puertas corredizas de vidrio con perfil de aluminio para balcones', desc: 'Suministro e instalación de ventanal o puerta corrediza de vidrio con perfiles de aluminio estructural para balcones.', unidad: 'UNID' },
+      { num: 56, cat: 'Herrería y Carpintería', titulo: 'Colocación de ventanas correderas de perfiles de aluminio y vidrio', desc: 'Instalación de ventanas deslizantes fabricadas con perfiles de aluminio y vidrios transparentes u oscuros.', unidad: 'M2' },
+      { num: 57, cat: 'Herrería y Carpintería', titulo: 'Construcción e instalación de barandas de balcones, incluye elementos de fijación', desc: 'Fabricación y montaje de barandas protectoras metálicas o combinadas en balcones, incluye anclajes y tornillería.', unidad: 'UNID' },
+      { num: 58, cat: 'Herrería y Carpintería', titulo: 'Restauración de pasamanos en módulo de escaleras', desc: 'Mantenimiento, nivelación y fijación de elementos de pasamanos en módulos de escaleras.', unidad: 'M' },
+      { num: 59, cat: 'Herrería y Carpintería', titulo: 'Construcción e instalación de rejas de acceso principal de las torres', desc: 'Montaje de reja principal de seguridad para torres, incluye elementos de sujeción y goznes reforzados.', unidad: 'M2' },
+
+      // IMPERMEABILIZACIÓN (5)
+      { num: 60, cat: 'Impermeabilización', titulo: 'Remoción y demolición de manto asfáltico deteriorado o dañado', desc: 'Levantamiento y retiro de capas de impermeabilización asfáltica deteriorada en techos o losas.', unidad: 'M2' },
+      { num: 61, cat: 'Impermeabilización', titulo: 'Escarificación y demolición de pendientes, media caña deteriorada', desc: 'Demolición de contrapisos de pendientes y medias cañas perimetrales dañadas en cubiertas.', unidad: 'M2' },
+      { num: 62, cat: 'Impermeabilización', titulo: 'Aplicación de primer asfáltico', desc: 'Imprimación de superficie de concreto con emulsión asfáltica líquida para garantizar adherencia del manto.', unidad: 'M2' },
+      { num: 63, cat: 'Impermeabilización', titulo: 'Colocación de manto asfáltico', desc: 'Termofusión de membrana impermeabilizante asfáltica en losas de techo, traslapando juntas de manera estanca.', unidad: 'M2' },
+      { num: 64, cat: 'Impermeabilización', titulo: 'Aplicación de pintura asfáltica aluminizada', desc: 'Capa de protección final reflectante a base de pintura asfáltica con aluminio para proteger el manto contra rayos UV.', unidad: 'M2' },
+
+      // OBRAS EXTRAS (6)
+      { num: 68, cat: 'Obras Extras', titulo: 'Apuntalamiento y sostenimiento de elementos estructurales durante su reparación', desc: 'Suministro, montaje, acuñado y retiro de puntales metálicos, vigas madrinas y arriostramientos para descarga de esfuerzos mientras el nuevo concreto alcanza resistencia de diseño.', unidad: 'M2' },
+      { num: 69, cat: 'Obras Extras', titulo: 'Demolición de muro de concreto', desc: 'Derribo controlado de muros estructurales de concreto armado o simple cuidando elementos adyacentes y acero de refuerzo para empalmes.', unidad: 'M3' },
+      { num: 70, cat: 'Obras Extras', titulo: 'Suministro, preparación y colocación de acero de refuerzo Fy 4200 kgf/cm² (No.4 a No.7)', desc: 'Provisión, corte, doblado en frío, armado y amarre de cabillas corrugadas 1/2" a 7/8" con separadores (panelas) para recubrimientos normativos.', unidad: 'KGF' },
+      { num: 71, cat: 'Obras Extras', titulo: 'Encofrado de madera, tipo recto, acabado obra limpia, en muros y pantallas', desc: 'Suministro, habilitación, armado, nivelación, desmoldante y desencofrado de moldes herméticos para acabado de obra limpia a la vista.', unidad: 'M2' },
+      { num: 72, cat: 'Obras Extras', titulo: 'Concreto de f\'c 250 kgf/cm² a los 28 días, acabado obra limpia, en muros pantallas', desc: 'Dosificación, mezclado mecánico en sitio, vaciado, vibrado de inmersión y curado húmedo continuo de concreto estructural f\'c=250 kgf/cm².', unidad: 'M3' },
+      { num: 73, cat: 'Obras Extras', titulo: 'Demolición de miembros combinados de concreto sin armar con equipo liviano (compresor)', desc: 'Fragmentación y derribo de elementos horizontales y verticales de concreto simple mediante martillos neumáticos o rompedores eléctricos controlando vibraciones.', unidad: 'M3' }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO DE LA APLICACIÓN Y PERSISTENCIA (localStorage)
+    // =========================================================================
+    let appState = {
+      obras: [],
+      acuerdos: [],
+      filtroRegion: 'TODOS',
+      filtroAcuerdo: 'TODOS',
+      filtroCatPartida: 'TODAS'
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.obras) && parsed.obras.length > 0) {
+            appState.obras = parsed.obras;
+            appState.acuerdos = Array.isArray(parsed.acuerdos) ? parsed.acuerdos : structuredClone(INITIAL_ACUERDOS);
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Error leyendo localStorage, cargando datos por defecto:', e);
+      }
+      appState.obras = structuredClone(INITIAL_OBRAS);
+      appState.acuerdos = structuredClone(INITIAL_ACUERDOS);
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          obras: appState.obras,
+          acuerdos: appState.acuerdos,
+          updatedAt: new Date().toISOString()
+        }));
+      } catch (e) {
+        console.error('Error guardando estado local:', e);
+      }
+    }
+
+    function resetearDatosFabrica() {
+      appState.obras = structuredClone(INITIAL_OBRAS);
+      appState.acuerdos = structuredClone(INITIAL_ACUERDOS);
+      saveState();
+      renderAll();
+      showToast('Datos restaurados al corte oficial del 08/12/2026', 'info');
+    }
+
+    // =========================================================================
+    // 3. UTILIDADES DE FORMATO Y CÁLCULO PONDERADO FMH
+    // =========================================================================
+    function formatNum(num, decimals = 2) {
+      return Number(num || 0).toLocaleString('es-VE', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function formatInt(num) {
+      return Math.round(Number(num || 0)).toLocaleString('es-VE');
+    }
+
+    function calcularAvancePonderado(esp) {
+      const val = (esp.estructura * 0.25) + (esp.arquitectura * 0.50) + (esp.instalaciones * 0.20) + (esp.exteriores * 0.05);
+      return Math.round(val * 100) / 100;
+    }
+
+    function getSemaforoConfig(semaforo) {
+      switch (semaforo) {
+        case 'culminado':
+          return {
+            badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            dot: 'bg-fmh-green',
+            bar: 'bg-fmh-green',
+            label: 'Culminado'
+          };
+        case 'ejecucion':
+          return {
+            badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
+            dot: 'bg-fmh-amber',
+            bar: 'bg-fmh-amber',
+            label: 'En Ejecución'
+          };
+        case 'critico':
+          return {
+            badgeBg: 'bg-red-50 text-red-700 border-red-200',
+            dot: 'bg-fmh-red',
+            bar: 'bg-fmh-red',
+            label: 'Nudo Crítico'
+          };
+        default:
+          return {
+            badgeBg: 'bg-slate-100 text-slate-700 border-slate-300',
+            dot: 'bg-slate-400',
+            bar: 'bg-slate-400',
+            label: 'En Programación'
+          };
+      }
+    }
+
+    function showToast(mensaje, tipo = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = tipo === 'success'
+        ? 'bg-fmh-navy border-fmh-green text-white'
+        : tipo === 'error'
+          ? 'bg-red-900 border-red-400 text-white'
+          : 'bg-fmh-navy border-fmh-sky text-white';
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border-l-4 shadow-xl text-xs font-semibold ${colors} transition-all duration-300`;
+      el.innerHTML = `<span>${mensaje}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 4. RENDERIZADO DE KPIS GLOBALES
+    // =========================================================================
+    function renderKPIs() {
+      const totalFrentes = appState.obras.length;
+      const totalTorres = appState.obras.reduce((acc, o) => acc + (Number(o.torres) || 0), 0);
+      const totalCasitas = appState.obras.filter(o => o.torres === 0).reduce((acc, o) => acc + (Number(o.totalViviendas) || 0), 0);
+      const totalViviendas = appState.obras.reduce((acc, o) => acc + (Number(o.totalViviendas) || 0), 0);
+      const totalPersonas = appState.obras.reduce((acc, o) => acc + (Number(o.personasBeneficiadas) || 0), 0);
+      const totalTrabajadores = appState.obras.reduce((acc, o) => acc + (Number(o.trabajadores) || 0), 0);
+
+      // Avance promedio en frentes activos (excluyendo obras en programación 0%)
+      const activas = appState.obras.filter(o => o.semaforo !== 'programacion');
+      const promedioActivo = activas.length
+        ? activas.reduce((acc, o) => acc + Number(o.avanceGlobal), 0) / activas.length
+        : 0;
+
+      const kpiGrid = document.getElementById('kpiGrid');
+      kpiGrid.innerHTML = `
+        <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 sm:p-5">
+          <div class="flex items-center justify-between text-fmh-sky text-xs font-semibold mb-1.5">
+            <span>FRENTES MONITOREADOS</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">${totalFrentes} Obras</div>
+          <p class="text-xs text-slate-300 mt-1">4 en La Guaira • 2 en Portuguesa</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 sm:p-5">
+          <div class="flex items-center justify-between text-fmh-sky text-xs font-semibold mb-1.5">
+            <span>SOLUCIONES HABITACIONALES</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">${formatInt(totalViviendas)} Viv.</div>
+          <p class="text-xs text-slate-300 mt-1">${totalTorres} torres + ${totalCasitas} unifamiliares</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 sm:p-5">
+          <div class="flex items-center justify-between text-emerald-300 text-xs font-semibold mb-1.5">
+            <span>IMPACTO SOCIAL DIRECTO</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">+${formatInt(totalPersonas)} Pers.</div>
+          <p class="text-xs text-slate-300 mt-1">${formatInt(totalViviendas)} familias beneficiadas directas</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 sm:p-5">
+          <div class="flex items-center justify-between text-amber-300 text-xs font-semibold mb-1.5">
+            <span>AVANCE EN FRENTES ACTIVOS</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">${formatNum(promedioActivo)}%</div>
+          <p class="text-xs text-slate-300 mt-1">Fuerza laboral activa: <strong class="text-white">${formatInt(totalTrabajadores)}</strong> trab.</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. RENDERIZADO DE TARJETAS DE FRENTES DE OBRA
+    // =========================================================================
+    function setFilterRegion(region) {
+      appState.filtroRegion = region;
+      document.querySelectorAll('.region-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-region') === region;
+        btn.className = isSelected
+          ? 'region-btn px-3 py-1.5 rounded-lg bg-fmh-navy text-white transition cursor-pointer'
+          : 'region-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-fmh-navy transition cursor-pointer';
+      });
+      renderObras();
+    }
+
+    function renderObras() {
+      const statusFilter = document.getElementById('statusFilter').value;
+      const query = document.getElementById('searchObraInput').value.trim().toLowerCase();
+      const grid = document.getElementById('obrasGrid');
+
+      const filtradas = appState.obras.filter(o => {
+        const matchRegion = appState.filtroRegion === 'TODOS' || o.estado === appState.filtroRegion;
+        const matchStatus = statusFilter === 'TODOS' || o.semaforo === statusFilter;
+        const matchText = !query ||
+          o.nombre.toLowerCase().includes(query) ||
+          o.parroquia.toLowerCase().includes(query) ||
+          o.responsable.toLowerCase().includes(query) ||
+          o.observaciones.toLowerCase().includes(query);
+        return matchRegion && matchStatus && matchText;
+      });
+
+      if (filtradas.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="font-display font-bold text-fmh-navy text-base">No se encontraron frentes de obra con los filtros aplicados.</p>
+            <p class="text-xs text-slate-500 mt-1">Intente limpiar el buscador o seleccionar "Todos" en estado y semáforo.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtradas.map(obra => {
+        const sem = getSemaforoConfig(obra.semaforo);
+        const esp = obra.especialidades;
+
+        return `
+          <article class="exec-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <!-- Encabezado de Tarjeta -->
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-fmh-blue">
+                    <span>${obra.estado}</span>
+                    <span class="text-slate-300">•</span>
+                    <span class="text-slate-500 font-medium normal-case">${obra.parroquia}</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-lg text-fmh-navy mt-0.5">${obra.nombre}</h3>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${sem.badgeBg}">
+                  <span class="w-2 h-2 rounded-full ${sem.dot}"></span>
+                  ${sem.label}
+                </span>
+              </div>
+
+              <!-- Barra de Avance Global -->
+              <div class="mb-4">
+                <div class="flex items-baseline justify-between mb-1.5">
+                  <span class="text-xs font-semibold text-slate-600">${obra.estatusTexto}</span>
+                  <span class="font-display font-extrabold text-lg text-fmh-navy">${formatNum(obra.avanceGlobal)}%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${sem.bar} transition-all duration-500" style="width: ${Math.min(100, Math.max(0, obra.avanceGlobal))}%"></div>
+                </div>
+              </div>
+
+              <!-- Métricas de Alcance -->
+              <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-center mb-4">
+                <div>
+                  <span class="block text-[10px] uppercase font-semibold text-slate-400">Edificios</span>
+                  <span class="font-display font-bold text-sm text-fmh-navy">${obra.torres > 0 ? obra.torres + ' Torres' : '52 Casas'}</span>
+                </div>
+                <div class="border-x border-slate-200">
+                  <span class="block text-[10px] uppercase font-semibold text-slate-400">Viviendas</span>
+                  <span class="font-display font-bold text-sm text-fmh-navy">${formatInt(obra.totalViviendas)}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase font-semibold text-slate-400">Beneficiarios</span>
+                  <span class="font-display font-bold text-sm text-fmh-navy">${formatInt(obra.personasBeneficiadas)}</span>
+                </div>
+              </div>
+
+              <!-- Mini-barras de las 4 Especialidades -->
+              <div class="space-y-2 mb-4">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-slate-600 font-medium">Estructura <span class="text-slate-400">(25%)</span></span>
+                  <span class="font-bold text-fmh-navy">${formatNum(esp.estructura)}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-fmh-navy rounded-full" style="width: ${esp.estructura}%"></div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-slate-600 font-medium">Arquitectura <span class="text-slate-400">(50%)</span></span>
+                  <span class="font-bold text-fmh-blue">${formatNum(esp.arquitectura)}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-fmh-blue rounded-full" style="width: ${esp.arquitectura}%"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <div class="flex justify-between text-[11px] mb-1">
+                      <span class="text-slate-600">Instalac. (20%)</span>
+                      <span class="font-bold text-sky-700">${formatNum(esp.instalaciones)}%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-fmh-sky rounded-full" style="width: ${esp.instalaciones}%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] mb-1">
+                      <span class="text-slate-600">Exteriores (5%)</span>
+                      <span class="font-bold text-emerald-700">${formatNum(esp.exteriores)}%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-fmh-green rounded-full" style="width: ${esp.exteriores}%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bitácora / Nudos Críticos -->
+              <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 text-xs text-slate-600 leading-relaxed mb-4">
+                <span class="font-bold text-fmh-navy block mb-0.5">Reporte Operativo:</span>
+                <p class="line-clamp-3">${obra.observaciones}</p>
+              </div>
+            </div>
+
+            <!-- Pie de Tarjeta -->
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+              <div class="text-[11px] text-slate-500 truncate">
+                <span>Fuerza laboral: </span><strong class="text-fmh-navy">${obra.trabajadores} trab.</strong>
+              </div>
+              <button onclick="openModalObra('${obra.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-fmh-navy hover:text-white text-fmh-navy font-semibold transition cursor-pointer shrink-0 no-print">
+                <span>Ficha / Editar</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. MATRIZ SVG PONDERADA Y DONUT DE PROMEDIO
+    // =========================================================================
+    function renderMatrizSVG() {
+      const container = document.getElementById('svgMatrixContainer');
+      const rowHeight = 48;
+      const topPad = 24;
+      const leftLabelWidth = 148;
+      const rightLabelWidth = 65;
+      const chartWidth = 440;
+      const totalWidth = leftLabelWidth + chartWidth + rightLabelWidth;
+      const totalHeight = topPad + appState.obras.length * rowHeight + 24;
+
+      let rowsSVG = '';
+      appState.obras.forEach((o, idx) => {
+        const y = topPad + idx * rowHeight;
+        const wEst = (o.especialidades.estructura * 0.25) / 100 * chartWidth;
+        const wArq = (o.especialidades.arquitectura * 0.50) / 100 * chartWidth;
+        const wInst = (o.especialidades.instalaciones * 0.20) / 100 * chartWidth;
+        const wExt = (o.especialidades.exteriores * 0.05) / 100 * chartWidth;
+
+        const xEst = leftLabelWidth;
+        const xArq = xEst + wEst;
+        const xInst = xArq + wArq;
+        const xExt = xInst + wInst;
+
+        rowsSVG += `
+          <g class="group">
+            <text x="${leftLabelWidth - 12}" y="${y + 16}" text-anchor="end" font-size="12" font-weight="700" fill="#0B1F3A">${o.nombre}</text>
+            <text x="${leftLabelWidth - 12}" y="${y + 30}" text-anchor="end" font-size="10" fill="#64748B">${o.estado}</text>
+
+            <!-- Fondo barra -->
+            <rect x="${leftLabelWidth}" y="${y + 5}" width="${chartWidth}" height="22" rx="6" fill="#F1F5F9" />
+
+            <!-- Segmentos ponderados -->
+            <rect x="${xEst}" y="${y + 5}" width="${Math.max(0, wEst)}" height="22" rx="3" fill="#0B1F3A">
+              <title>Estructura: ${formatNum(o.especialidades.estructura)}% (Aporte ${formatNum(o.especialidades.estructura * 0.25)}%)</title>
+            </rect>
+            <rect x="${xArq}" y="${y + 5}" width="${Math.max(0, wArq)}" height="22" fill="#1D4ED8">
+              <title>Arquitectura: ${formatNum(o.especialidades.arquitectura)}% (Aporte ${formatNum(o.especialidades.arquitectura * 0.50)}%)</title>
+            </rect>
+            <rect x="${xInst}" y="${y + 5}" width="${Math.max(0, wInst)}" height="22" fill="#38BDF8">
+              <title>Instalaciones: ${formatNum(o.especialidades.instalaciones)}% (Aporte ${formatNum(o.especialidades.instalaciones * 0.20)}%)</title>
+            </rect>
+            <rect x="${xExt}" y="${y + 5}" width="${Math.max(0, wExt)}" height="22" rx="3" fill="#10B981">
+              <title>Exteriores: ${formatNum(o.especialidades.exteriores)}% (Aporte ${formatNum(o.especialidades.exteriores * 0.05)}%)</title>
+            </rect>
+
+            <!-- Etiqueta total -->
+            <text x="${leftLabelWidth + chartWidth + 10}" y="${y + 20}" font-size="12" font-weight="800" fill="#0B1F3A">${formatNum(o.avanceGlobal)}%</text>
+          </g>
+        `;
+      });
+
+      // Guías verticales 0%, 25%, 50%, 75%, 100%
+      let guidesSVG = '';
+      [0, 25, 50, 75, 100].forEach(pct => {
+        const gx = leftLabelWidth + (pct / 100) * chartWidth;
+        guidesSVG += `
+          <line x1="${gx}" y1="${topPad - 6}" x2="${gx}" y2="${totalHeight - 18}" stroke="#E2E8F0" stroke-dasharray="3 3" stroke-width="1" />
+          <text x="${gx}" y="${totalHeight - 4}" text-anchor="middle" font-size="10" fill="#94A3B8" font-weight="600">${pct}%</text>
+        `;
+      });
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${totalWidth} ${totalHeight}" class="w-full min-w-[560px] h-auto font-sans">
+          ${guidesSVG}
+          ${rowsSVG}
+        </svg>
+      `;
+
+      // Donut de Promedio en Obras Activas
+      const activas = appState.obras.filter(o => o.semaforo !== 'programacion');
+      const count = activas.length || 1;
+      const avgEst = activas.reduce((s, o) => s + o.especialidades.estructura, 0) / count;
+      const avgArq = activas.reduce((s, o) => s + o.especialidades.arquitectura, 0) / count;
+      const avgInst = activas.reduce((s, o) => s + o.especialidades.instalaciones, 0) / count;
+      const avgExt = activas.reduce((s, o) => s + o.especialidades.exteriores, 0) / count;
+      const avgTotal = activas.reduce((s, o) => s + o.avanceGlobal, 0) / count;
+
+      const radius = 58;
+      const circumference = 2 * Math.PI * radius;
+      const strokeDashoffset = circumference - (avgTotal / 100) * circumference;
+
+      document.getElementById('donutSummaryContainer').innerHTML = `
+        <div class="relative w-40 h-40 flex items-center justify-center">
+          <svg class="w-40 h-40 -rotate-90" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="${radius}" fill="none" stroke="#E2E8F0" stroke-width="14" />
+            <circle cx="70" cy="70" r="${radius}" fill="none" stroke="#1D4ED8" stroke-width="14"
+              stroke-dasharray="${circumference}" stroke-dashoffset="${strokeDashoffset}" stroke-linecap="round" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span class="font-display font-extrabold text-2xl text-fmh-navy">${formatNum(avgTotal)}%</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ejecución Activa</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('specialtyAveragesList').innerHTML = `
+        <div class="flex justify-between items-center">
+          <span class="text-slate-600">Estructura (25%)</span>
+          <strong class="text-fmh-navy">${formatNum(avgEst)}%</strong>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-600">Arquitectura (50%)</span>
+          <strong class="text-fmh-blue">${formatNum(avgArq)}%</strong>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-600">Instalaciones (20%)</span>
+          <strong class="text-sky-700">${formatNum(avgInst)}%</strong>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-600">Exteriores (5%)</span>
+          <strong class="text-emerald-700">${formatNum(avgExt)}%</strong>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. PLAN DE ACCIÓN Y ACUERDOS (MINUTA 07/12/2026)
+    // =========================================================================
+    function setFilterAcuerdo(estatus) {
+      appState.filtroAcuerdo = estatus;
+      document.querySelectorAll('.acuerdo-filter-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-acuerdo') === estatus;
+        btn.className = isSelected
+          ? 'acuerdo-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-fmh-navy text-white cursor-pointer'
+          : 'acuerdo-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer';
+      });
+      renderAcuerdos();
+    }
+
+    function getAcuerdoBadge(estatus) {
+      switch (estatus) {
+        case 'Completado':
+          return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case 'En proceso':
+          return 'bg-amber-50 text-amber-800 border-amber-200';
+        case 'En espera':
+          return 'bg-sky-50 text-sky-700 border-sky-200';
+        default:
+          return 'bg-red-50 text-red-700 border-red-200';
+      }
+    }
+
+    function cycleAcuerdoEstatus(id) {
+      const orden = ['Pendiente', 'En proceso', 'En espera', 'Completado'];
+      const item = appState.acuerdos.find(a => a.id === id);
+      if (!item) return;
+      const nextIdx = (orden.indexOf(item.estatus) + 1) % orden.length;
+      item.estatus = orden[nextIdx];
+      saveState();
+      renderAcuerdos();
+      showToast(`Compromiso actualizado a "${item.estatus}"`, 'success');
+    }
+
+    function toggleNuevoAcuerdoForm() {
+      const box = document.getElementById('nuevoAcuerdoBox');
+      box.classList.toggle('hidden');
+    }
+
+    function agregarAcuerdo(e) {
+      e.preventDefault();
+      const nuevo = {
+        id: 'ac-' + Date.now(),
+        obra: document.getElementById('acuerdoObra').value,
+        accion: document.getElementById('acuerdoAccion').value.trim(),
+        responsable: document.getElementById('acuerdoResponsable').value.trim(),
+        plazo: document.getElementById('acuerdoPlazo').value.trim(),
+        estatus: document.getElementById('acuerdoEstatus').value
+      };
+      appState.acuerdos.unshift(nuevo);
+      saveState();
+      renderAcuerdos();
+      e.target.reset();
+      toggleNuevoAcuerdoForm();
+      showToast('Nuevo compromiso agregado a la minuta operativa', 'success');
+    }
+
+    function renderAcuerdos() {
+      const query = document.getElementById('searchAcuerdoInput').value.trim().toLowerCase();
+      const tbody = document.getElementById('acuerdosTableBody');
+
+      const filtrados = appState.acuerdos.filter(a => {
+        const matchEst = appState.filtroAcuerdo === 'TODOS' || a.estatus === appState.filtroAcuerdo;
+        const matchTxt = !query ||
+          a.obra.toLowerCase().includes(query) ||
+          a.accion.toLowerCase().includes(query) ||
+          a.responsable.toLowerCase().includes(query);
+        return matchEst && matchTxt;
+      });
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-500">No hay acuerdos que coincidan con el filtro seleccionado.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(a => `
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-3.5 px-4 font-bold text-fmh-navy whitespace-nowrap">${a.obra}</td>
+          <td class="py-3.5 px-4 text-slate-700 leading-relaxed min-w-[260px]">${a.accion}</td>
+          <td class="py-3.5 px-4 font-medium text-slate-800 whitespace-nowrap">${a.responsable}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap">${a.plazo}</td>
+          <td class="py-3.5 px-4 text-right whitespace-nowrap">
+            <button onclick="cycleAcuerdoEstatus('${a.id}')" title="Clic para cambiar estatus" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border transition hover:scale-[1.03] cursor-pointer ${getAcuerdoBadge(a.estatus)}">
+              <span>${a.estatus}</span>
+              <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. CATÁLOGO DE 73 PARTIDAS (ACTA DE CULMINACIÓN URB. MARE I)
+    // =========================================================================
+    function renderCategoriasPartidas() {
+      const categorias = ['TODAS', 'Estructura', 'Aguas Blancas', 'Aguas Servidas', 'Drenajes', 'Electricidad', 'Albañilería y Acabados', 'Herrería y Carpintería', 'Impermeabilización', 'Obras Extras'];
+      const container = document.getElementById('partidasCategoryPills');
+      container.innerHTML = categorias.map(cat => {
+        const active = appState.filtroCatPartida === cat;
+        return `
+          <button onclick="setCatPartida('${cat}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition cursor-pointer ${active ? 'bg-fmh-navy text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+            ${cat === 'TODAS' ? 'Todas (73)' : cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCatPartida(cat) {
+      appState.filtroCatPartida = cat;
+      renderCategoriasPartidas();
+      renderPartidas();
+    }
+
+    function renderPartidas() {
+      const query = document.getElementById('searchPartidaInput').value.trim().toLowerCase();
+      const grid = document.getElementById('partidasGrid');
+
+      const filtradas = PARTIDAS_MARE_I.filter(p => {
+        const matchCat = appState.filtroCatPartida === 'TODAS' || p.cat === appState.filtroCatPartida;
+        const matchTxt = !query ||
+          p.titulo.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query) ||
+          p.unidad.toLowerCase().includes(query) ||
+          p.cat.toLowerCase().includes(query);
+        return matchCat && matchTxt;
+      });
+
+      document.getElementById('partidasCount').textContent = filtradas.length;
+
+      if (filtradas.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">No se encontraron partidas técnicas con ese criterio de búsqueda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtradas.map(p => {
+        const isExtra = p.cat === 'Obras Extras';
+        return `
+          <div class="bg-white rounded-2xl border ${isExtra ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} p-4 flex flex-col justify-between gap-2.5 shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${isExtra ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-fmh-blue'}">
+                  Partida #${p.num} • ${p.cat}
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-fmh-navy text-white text-[10px] font-extrabold tracking-wide">
+                  UND: ${p.unidad}
+                </span>
+              </div>
+              <h4 class="font-display font-bold text-xs sm:text-sm text-fmh-navy leading-snug">${p.titulo}</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. MODAL DE EDICIÓN Y RECÁLCULO AUTOMÁTICO
+    // =========================================================================
+    function openModalObra(obraId = null) {
+      const select = document.getElementById('editObraSelect');
+      select.innerHTML = appState.obras.map(o => `<option value="${o.id}">${o.nombre} (${o.estado})</option>`).join('');
+
+      const targetId = obraId || appState.obras[0].id;
+      select.value = targetId;
+      cargarObraEnFormulario(targetId);
+
+      const modal = document.getElementById('obraModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModalObra() {
+      const modal = document.getElementById('obraModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function cargarObraEnFormulario(obraId) {
+      const obra = appState.obras.find(o => o.id === obraId);
+      if (!obra) return;
+
+      document.getElementById('modalTitle').textContent = `Ficha Técnica: ${obra.nombre}`;
+      document.getElementById('modalSubtitle').textContent = `${obra.estado} • ${obra.parroquia}`;
+      document.getElementById('editObraSemaforo').value = obra.semaforo;
+
+      document.getElementById('inputEstructura').value = obra.especialidades.estructura;
+      document.getElementById('inputArquitectura').value = obra.especialidades.arquitectura;
+      document.getElementById('inputInstalaciones').value = obra.especialidades.instalaciones;
+      document.getElementById('inputExteriores').value = obra.especialidades.exteriores;
+
+      document.getElementById('editVivCulminadas').value = obra.viviendasCulminadas;
+      document.getElementById('editVivEjecucion').value = obra.viviendasEjecucion;
+      document.getElementById('editTrabajadores').value = obra.trabajadores;
+      document.getElementById('editEstatusTexto').value = obra.estatusTexto;
+      document.getElementById('editObservaciones').value = obra.observaciones;
+      document.getElementById('editAntecedenteBox').innerHTML = `<strong class="text-fmh-navy block mb-1">Antecedente Técnico Documentado:</strong>${obra.antecedenteTecnico}`;
+
+      recalcularPonderacionModal();
+    }
+
+    function recalcularPonderacionModal() {
+      const est = parseFloat(document.getElementById('inputEstructura').value) || 0;
+      const arq = parseFloat(document.getElementById('inputArquitectura').value) || 0;
+      const inst = parseFloat(document.getElementById('inputInstalaciones').value) || 0;
+      const ext = parseFloat(document.getElementById('inputExteriores').value) || 0;
+
+      document.getElementById('valEstructura').textContent = `${formatNum(est)}%`;
+      document.getElementById('valArquitectura').textContent = `${formatNum(arq)}%`;
+      document.getElementById('valInstalaciones').textContent = `${formatNum(inst)}%`;
+      document.getElementById('valExteriores').textContent = `${formatNum(ext)}%`;
+
+      document.getElementById('pondEstructura').textContent = `${formatNum(est * 0.25)}%`;
+      document.getElementById('pondArquitectura').textContent = `${formatNum(arq * 0.50)}%`;
+      document.getElementById('pondInstalaciones').textContent = `${formatNum(inst * 0.20)}%`;
+      document.getElementById('pondExteriores').textContent = `${formatNum(ext * 0.05)}%`;
+
+      const global = calcularAvancePonderado({ estructura: est, arquitectura: arq, instalaciones: inst, exteriores: ext });
+      document.getElementById('calcGlobalBadge').textContent = `${formatNum(global)}%`;
+    }
+
+    function guardarCambiosObra(e) {
+      e.preventDefault();
+      const obraId = document.getElementById('editObraSelect').value;
+      const obra = appState.obras.find(o => o.id === obraId);
+      if (!obra) return;
+
+      const est = parseFloat(document.getElementById('inputEstructura').value) || 0;
+      const arq = parseFloat(document.getElementById('inputArquitectura').value) || 0;
+      const inst = parseFloat(document.getElementById('inputInstalaciones').value) || 0;
+      const ext = parseFloat(document.getElementById('inputExteriores').value) || 0;
+
+      obra.semaforo = document.getElementById('editObraSemaforo').value;
+      obra.especialidades = {
+        estructura: est,
+        arquitectura: arq,
+        instalaciones: inst,
+        exteriores: ext
+      };
+      obra.avanceGlobal = calcularAvancePonderado(obra.especialidades);
+      obra.viviendasCulminadas = parseInt(document.getElementById('editVivCulminadas').value, 10) || 0;
+      obra.viviendasEjecucion = parseInt(document.getElementById('editVivEjecucion').value, 10) || 0;
+      obra.trabajadores = parseInt(document.getElementById('editTrabajadores').value, 10) || 0;
+      obra.estatusTexto = document.getElementById('editEstatusTexto').value.trim();
+      obra.observaciones = document.getElementById('editObservaciones').value.trim();
+
+      saveState();
+      renderAll();
+      closeModalObra();
+      showToast(`Avance actualizado para ${obra.nombre} (${formatNum(obra.avanceGlobal)}%)`, 'success');
+    }
+
+    // =========================================================================
+    // 10. EXPORTAR / IMPORTAR RESPALDO JSON
+    // =========================================================================
+    function exportarJSON() {
+      const payload = {
+        institucion: 'Fundación Misión Hábitat (FMH)',
+        plan: 'Plan Venezuela Renace',
+        exportadoEn: new Date().toISOString(),
+        obras: appState.obras,
+        acuerdos: appState.acuerdos
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `FMH_Seguimiento_Obras_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Archivo JSON de respaldo exportado correctamente', 'success');
+    }
+
+    function importarJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || !Array.isArray(data.obras)) {
+            throw new Error('Formato inválido');
+          }
+          appState.obras = data.obras;
+          if (Array.isArray(data.acuerdos)) {
+            appState.acuerdos = data.acuerdos;
+          }
+          saveState();
+          renderAll();
+          showToast('Datos importados y sincronizados en el tablero', 'success');
+        } catch (err) {
+          showToast('Error al leer el archivo JSON. Verifique el formato.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 11. PARALLAX GPU Y INTERSECTION OBSERVER
+    // =========================================================================
+    function initParallaxAndAnimations() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // IntersectionObserver para revelación suave
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Hero Parallax acelerado por GPU
+      if (!prefersReduced) {
+        const gridLayer = document.getElementById('parallaxGrid');
+        const buildingsLayer = document.getElementById('parallaxBuildings');
+        let ticking = false;
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const scrollY = window.scrollY;
+              if (scrollY < 700) {
+                if (gridLayer) gridLayer.style.transform = `translate3d(0, ${scrollY * 0.16}px, 0)`;
+                if (buildingsLayer) buildingsLayer.style.transform = `translate3d(0, ${scrollY * 0.28}px, 0)`;
+              }
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+
+      // Menú móvil
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 12. INICIALIZACIÓN GLOBAL
+    // =========================================================================
+    function renderAll() {
+      renderKPIs();
+      renderObras();
+      renderMatrizSVG();
+      renderAcuerdos();
+      renderCategoriasPartidas();
+      renderPartidas();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+      initParallaxAndAnimations();
+    });
+  </script>
+</body>
+</html>
